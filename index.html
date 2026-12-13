@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TailGuard — Solana pre-swap risk radar</title>
+<meta name="description" content="Paste a Solana mint. Get an explainable pre-swap risk score from CoinGecko onchain data and Solana mainnet RPC before you swap.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🛡</span><div><strong>TailGuard</strong><small>Solana pre-swap risk radar</small></div></div>
+  <nav>
+    <a href="#radar">Radar</a><a href="#trending">Trending</a><a href="#compare">Compare</a><a href="#how">How it works</a>
+    <button id="walletBtn" class="btn ghost">Connect Phantom</button>
+    <button id="settingsBtn" class="btn ghost">⚙ Settings</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">LONG TAIL · CONSUMER APPS · SOLANA</p>
+    <h1>Check the tail risk<br><span>before you swap.</span></h1>
+    <p class="lede">Long-tail Solana tokens move fast and hide their danger in thin liquidity, live mint authority, and concentrated holders. TailGuard turns CoinGecko onchain data plus Solana mainnet state into one explainable score in seconds. No swap, no custody, no transaction.</p>
+    <div class="search card">
+      <label for="mint">Solana token mint address</label>
+      <div class="row">
+        <input id="mint" spellcheck="false" placeholder="Paste a mint, e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" value="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">
+        <button id="scanBtn" class="btn primary">Scan token →</button>
+      </div>
+      <div class="presets" id="presets"></div>
+      <p id="status" class="status" role="status">Ready. Live data loads automatically for BONK.</p>
+    </div>
+  </div>
+  <aside class="scorecard card" id="radar">
+    <div class="scorehead"><span id="tokenAvatar">?</span><div><h2 id="tokenName">Loading…</h2><p id="tokenMeta">Fetching CoinGecko onchain + Solana RPC</p></div><span id="verdict" class="pill">…</span></div>
+    <div class="gaugeWrap">
+      <svg viewBox="0 0 200 120" class="gauge"><path d="M20 105 A85 85 0 0 1 180 105" class="track"/><path id="gaugeArc" d="M20 105 A85 85 0 0 1 180 105" class="arc"/></svg>
+      <div class="scoreNum"><strong id="score">–</strong><small>/ 100 safety score</small></div>
+    </div>
+    <p class="fine">TailGuard's own explainable score. Not a CoinGecko score, not financial advice.</p>
+    <div class="actions">
+      <button id="watchBtn" class="btn">☆ Watchlist</button>
+      <button id="copyBtn" class="btn">Copy report</button>
+      <button id="exportBtn" class="btn">Export JSON</button>
+      <button id="signBtn" class="btn" disabled>Sign proof</button>
+    </div>
+    <p id="walletInfo" class="fine"></p>
+  </aside>
+</section>
+
+<section class="grid stats" id="stats"></section>
+
+<section class="grid two">
+  <article class="card"><h2>Why this score?</h2><p class="muted">Every point lost is listed. Nothing is a black box.</p><ul id="reasons" class="reasons"></ul></article>
+  <article class="card"><h2>Solana mint state <span class="tag">mainnet RPC</span></h2><dl id="mintState" class="dl"></dl>
+    <h3>Top holder concentration</h3><div id="holders"></div>
+    <p class="fine">Pool and exchange accounts can appear among largest token accounts, so concentration is a warning signal, not proof of one owner.</p></article>
+</section>
+
+<section class="card" id="poolsCard"><div class="sectionHead"><div><h2>Top pools</h2><p class="muted">CoinGecko onchain data via GeckoTerminal. Click a pool to open it on GeckoTerminal.</p></div><span class="tag">Data by CoinGecko</span></div>
+<div class="tableWrap"><table><thead><tr><th>Pool</th><th>DEX</th><th>Price</th><th>Liquidity</th><th>24h volume</th><th>24h change</th><th>Age</th></tr></thead><tbody id="pools"></tbody></table></div></section>
+
+<section class="card" id="trending"><div class="sectionHead"><div><h2>🔥 Trending Solana pools</h2><p class="muted">The long tail, live. Click any row to run TailGuard on its base token before chasing it.</p></div><button id="refreshTrend" class="btn">Refresh</button></div>
+<div class="tableWrap"><table><thead><tr><th>#</th><th>Pool</th><th>Price</th><th>Liquidity</th><th>24h volume</th><th>1h</th><th>24h</th><th>Trades 24h</th></tr></thead><tbody id="trendBody"><tr><td colspan="8">Loading trending pools…</td></tr></tbody></table></div></section>
+
+<section class="card" id="compare"><h2>Compare two mints</h2><p class="muted">Same score, same rules, side by side. Useful when a copycat ticker is competing with the original.</p>
+<div class="row wrap"><input id="mintA" spellcheck="false" placeholder="Mint A"><input id="mintB" spellcheck="false" placeholder="Mint B" value="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"><button id="compareBtn" class="btn primary">Compare</button></div>
+<p id="compareStatus" class="status"></p><div id="compareOut" class="compareGrid"></div></section>
+
+<section class="grid two">
+  <article class="card"><h2>☆ Your watchlist</h2><p class="muted">Saved only in this browser (localStorage).</p><div id="watchlist" class="watchlist"></div></article>
+  <article class="card" id="how"><h2>How it works</h2><ol class="steps">
+    <li><b>CoinGecko onchain:</b> token, pools, price, FDV, reserves, volume, price change and trending Solana pools.</li>
+    <li><b>Solana mainnet RPC:</b> mint/freeze authority, supply, decimals, largest token accounts, recent signature activity.</li>
+    <li><b>TailGuard score:</b> transparent deductions for thin liquidity, FDV far above liquidity, young pools, live authorities, concentration and volatility.</li>
+    <li><b>You decide:</b> TailGuard never swaps, signs a transaction, or touches funds. Optional Phantom message signing only proves wallet ownership.</li></ol></article>
+</section>
+
+<section class="card about"><h2 id="aboutTitle">About this token</h2><p id="aboutText" class="muted">Token profile loads from CoinGecko onchain token info when available.</p><p id="aboutLinks"></p></section>
+</main>
+
+<footer>
+  <p><b>Data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></b> · Onchain data via <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a> (CoinGecko) · Solana state via public mainnet RPC.</p>
+  <p>TailGuard scores and verdicts are ours, not CoinGecko's. This is a risk-screening aid, not financial advice. Always verify the mint from the project's official channels.</p>
+</footer>
+
+<dialog id="settings">
+  <form method="dialog"><h2>Settings</h2>
+  <p class="muted">Optional. Without a key, TailGuard uses the public GeckoTerminal API (CoinGecko onchain data). With your own CoinGecko key it calls the CoinGecko Onchain API directly. The key is stored only in this browser's localStorage, never committed or sent anywhere except CoinGecko.</p>
+  <label>CoinGecko key type<select id="keyType"><option value="public">Public GeckoTerminal (no key)</option><option value="demo">CoinGecko Demo key</option><option value="pro">CoinGecko Pro key</option></select></label>
+  <label>Your CoinGecko API key<input id="apiKey" type="password" autocomplete="off" placeholder="Paste your own key (optional)"></label>
+  <label>Solana RPC URL<input id="rpcUrl" spellcheck="false"></label>
+  <div class="row"><button id="saveSettings" class="btn primary" value="save">Save locally</button><button class="btn" value="cancel">Close</button></div>
+  </form>
+</dialog>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
