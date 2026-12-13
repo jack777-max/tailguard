@@ -14,6 +14,10 @@ and never asks for a transaction.
 Built for **The Long Tail** hackathon (Superteam × CoinGecko), **Consumer
 Apps** track.
 
+**Live demo:** https://jack777-max.github.io/tailguard/
+**Repo:** https://github.com/jack777-max/tailguard
+**Demo video:** `demo/tailguard-demo.mp4` (1:55)
+
 ## Features
 
 - **One-paste risk scan** for any Solana mint, with verified presets
@@ -46,8 +50,8 @@ Apps** track.
 No build step, no dependencies. Any static server works:
 
 ```bash
-git clone <this-repo>
-cd long-tail-tailguard
+git clone https://github.com/jack777-max/tailguard.git
+cd tailguard
 python3 -m http.server 8080
 # open http://localhost:8080
 ```

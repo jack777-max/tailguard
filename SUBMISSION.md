@@ -4,8 +4,9 @@
 - **Track:** Consumer Apps
 - **Team:** Ahmad Ridwan (solo)
 - **X:** @0n3_eth (placeholder, confirm before submitting)
-- **Repo:** (public repo URL to be added by parent before submission)
-- **Live demo:** (deploy URL to be added; static site, deploys anywhere)
+- **Repo:** https://github.com/jack777-max/tailguard
+- **Live demo:** https://jack777-max.github.io/tailguard/
+- **Demo video:** `demo/tailguard-demo.mp4` (local file, 1:55, 1280×720 — upload and replace with the public video URL before submitting)
 
 ## One-liner
 
